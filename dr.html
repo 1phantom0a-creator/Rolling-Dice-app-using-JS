@@ -1,0 +1,101 @@
+<html>
+
+<head>
+
+<title>Dice Roller</title>
+
+<style>
+
+#fish {
+
+width: 100px;
+
+height: 100px;
+
+border: 1px solid #a7c71a;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+font-size: 240px;
+
+cursor: pointer;
+
+}
+
+body {
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+height: 100vh;
+
+background-color: #f0f0f0;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="fish" onclick="ss()"></div>
+
+<script>
+
+var fish;
+
+var d = ["&#9856;", "&#9857;", "&#9858;", "&#9859;", "&#9860;", "&#9861;"];
+
+var sp = true;
+
+var t;
+
+function chang() {
+
+fish1 = Math.floor(Math.random() * 6);
+
+fish.innerHTML = d[fish1];
+
+}
+
+function ss() {
+
+if (sp) {
+
+t = setInterval(chang, 100);
+
+sp = false;
+
+}
+
+else {
+
+clearInterval(t);
+
+sp = true;
+
+}
+
+}
+
+window.onload = function () {
+
+fish = document.getElementById("fish");
+
+ss();
+
+}
+
+</script>
+
+</body>
+
+</html>

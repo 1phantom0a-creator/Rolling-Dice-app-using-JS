@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiche Style Dice Roller</title>
+    <style>
+        /* Affiche Design System: High Contrast & Bold Typography */
+        body {
+            font-family: Impact, "Arial Black", sans-serif;
+            letter-spacing: 0.05em;
+            background-color: #f4f3ef; /* Gallery white / poster paper tone */
+            color: #111111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .poster-frame {
+            background: #111111;
+            color: #f4f3ef;
+            padding: 3rem 2rem;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 320px;
+            border: 8px solid #111111;
+            outline: 2px solid #f4f3ef;
+            outline-offset: -10px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0 0 0.5rem 0;
+            line-height: 0.9;
+        }
+
+        .subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+            color: #a0a0a0;
+        }
+
+        /* 3x3 Grid for Precise Pip (Dot) Placement */
+        .dice {
+            width: 140px;
+            height: 140px;
+            background: #f4f3ef;
+            border-radius: 18px;
+            margin: 2.5rem auto;
+            padding: 18px;
+            box-sizing: border-box;
+            
+            display: grid;
+            grid-template-areas:
+                "a . b"
+                "c d e"
+                "f . g";
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            
+            transition: transform 0.15s ease-in-out;
+        }
+
+        /* Dot styling */
+        .pip {
+            background-color: #111111;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            margin: auto;
+            display: none; /* Hidden by default */
+        }
+
+        /* Mapping dots to specific grid areas */
+        .pip:nth-child(1) { grid-area: a; }
+        .pip:nth-child(2) { grid-area: b; }
+        .pip:nth-child(3) { grid-area: c; }
+        .pip:nth-child(4) { grid-area: d; }
+        .pip:nth-child(5) { grid-area: e; }
+        .pip:nth-child(6) { grid-area: f; }
+        .pip:nth-child(7) { grid-area: g; }
+
+        /* Poster Style Button */
+        button {
+            font-family: Impact, "Arial Black", sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background-color: #f4f3ef;
+            color: #111111;
+            border: 2px solid #f4f3ef;
+            padding: 1rem 2rem;
+            font-size: 1.25rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #111111;
+            color: #f4f3ef;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Poster style fast-action shake */
+        .shake {
+            animation: poster-shake 0.25s infinite alternate;
+        }
+
+        @keyframes poster-shake {
+            0% { transform: translate(4px, 0) rotate(-2deg); }
+            100% { transform: translate(-4px, 0) rotate(2deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-frame">
+        <h1>Alea Iacta Est</h1>
+        <div class="subtitle">The Die Is Cast</div>
+        
+        <div class="dice" id="dice">
+            <!-- 7 physical pips allow any combination of 1-6 layouts -->
+            <div class="pip"></div>
+            <div class="pip"></div>
+            <div class="pip"></div>
+            <div class="pip"></div>
+            <div class="pip"></div>
+            <div class="pip"></div>
+            <div class="pip"></div>
+        </div>
+
+        <button id="rollBtn">Roll Now</button>
+    </div>
+
+    <script>
+        const dice = document.getElementById('dice');
+        const rollBtn = document.getElementById('rollBtn');
+        const pips = document.querySelectorAll('.pip');
+
+        // Matrix mapping exactly which index pips turn on for numbers 1-6
+        const diceFaces = {
+            1: [3], // Center dot
+            2: [0, 6], // Top-left, bottom-right
+            3: [0, 3, 6], // Top-left, center, bottom-right
+            4: [0, 1, 5, 6], // Four corners
+            5: [0, 1, 3, 5, 6], // Four corners + center
+            6: [0, 1, 2, 4, 5, 6] // Left column, right column
+        };
+
+        function drawFace(number) {
+            // Hide all dots first
+            pips.forEach(pip => pip.style.display = 'none');
+            
+            // Show only the dots needed for the active face number
+            const activeIndices = diceFaces[number];
+            activeIndices.forEach(index => {
+                pips[index].style.display = 'block';
+            });
+        }
+
+        rollBtn.addEventListener('click', () => {
+            rollBtn.disabled = true;
+            dice.classList.add('shake');
+
+            setTimeout(() => {
+                const result = Math.floor(Math.random() * 6) + 1;
+                drawFace(result);
+                
+                dice.classList.remove('shake');
+                rollBtn.disabled = false;
+            }, 600);
+        });
+
+        // Initialize with a default view of 1 dot
+        drawFace(1);
+    </script>
+
+</body>
+</html>
